@@ -1,0 +1,218 @@
+body{
+    margin:0;
+    padding:0;
+    font-family:Arial;
+}
+
+#menu-toggle{
+    display:none;
+}
+
+.container{
+    height:100vh;
+    width:100%;
+    overflow:hidden;
+}
+
+/* NAVBAR */
+
+.navbar{
+    width:100%;
+    padding:2vh 2vw;
+}
+
+/* LOGO */
+
+.Logo{
+    display:inline-block;
+    font-size:3vw;
+    margin:0;
+}
+
+/* NAV LINKS */
+
+.link-nav{
+    display:inline-block;
+    list-style:none;
+    margin:0;
+    padding:0;
+    margin-left:25vw;
+}
+
+.link-nav li{
+    display:inline-block;
+    margin-right:2vw;
+}
+
+.link-nav li a{
+    text-decoration:none;
+    color:grey;
+    font-size:1.2vw;
+}
+
+.link-nav li a:hover{
+    color:black;
+}
+
+/* LOGIN BUTTON */
+
+.login{
+    display:inline-block;
+    margin:0 50px;
+    float:right;
+    padding:6px;
+    font-size:15px;
+    color:rgb(47,211,214);
+    background-color:rgba(135,227,250,0.434);
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.login:hover{
+    background-color:rgb(47,211,214);
+    color:white;
+}
+
+/* HERO TEXT */
+
+.text{
+    width:45vw;
+    float:left;
+    margin-top:8vh;
+    margin-left:2vw;
+}
+
+.text h1{
+    font-size:3vw;
+}
+
+span{
+    color:skyblue;
+}
+
+.text p{
+    font-size:1.2vw;
+}
+/* BUTTON */
+
+.btn{
+    padding:1.5vh 2vw;
+    border:1px solid skyblue;
+    border-radius:5px;
+    background-color:skyblue;
+    color:white;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background-color:deepskyblue;
+}
+
+/* IMAGE */
+
+.img-area{
+    width:45vw;
+    float:right;
+    margin-top:6vh;
+}
+
+.img-area img{
+    width:100%;
+}
+
+@media(max-width:500px){
+
+    .login {
+        align-items: center;
+        flex-direction: column;
+        margin:0 70px;
+        /* margin-top: 0; */
+        border:none;
+    }
+
+    .menu-icon{
+        width:20px;
+        height:2px;
+        background:black;
+        display:block;   /* ✅ FIXED */
+        position:absolute;
+        top:20px;
+        right:15px;
+        cursor:pointer;
+    }
+
+    .menu-icon::before,
+    .menu-icon::after{
+        content:"";
+        position:absolute;
+        width:20px;
+        height:2px;
+        size: 20%;
+        background:rgb(16, 15, 15);
+        transition:0.3s;
+    }
+
+    .menu-icon::before{
+        top:-8px;
+    }
+
+    .menu-icon::after{
+        top:8px;
+    }
+
+    #menu-toggle{
+        display:none;
+    }
+
+    .link-nav{
+        position:fixed;
+        top:0;
+        right:-100%;
+        width:50%;
+        height:100vh;
+        background:black;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        transition:0.4s;
+        z-index:1000;
+    }
+
+    #menu-toggle:checked ~ .link-nav{
+        right:0;
+    }
+
+    .link-nav li{
+        margin:5px 0;
+    }
+
+    .link-nav li a{
+        color:white;
+        font-size:4vw;
+    }
+
+}
+
+@media (max-width: 768px){
+
+    .Logo{
+        font-size:4vw;
+    }
+
+    .link-nav li a{
+        font-size:2vw;
+    }
+
+    .login{
+        font-size:2vw;
+    }
+
+    .text h1{
+        font-size:5vw;
+    }
+
+    .text p{
+        font-size:2vw;
+    }
+}
